@@ -1,0 +1,13 @@
+node_modules
+dist
+*.local
+.DS_Store
+/freebuff-sites-build/
+
+.freebuff/
+.cloud-attachments/
+threads/
+*.log
+.env
+.env.*
+!.env.example
