@@ -9,6 +9,7 @@ import {
 } from 'react'
 import { uid } from './lib/id'
 import { buildStarterLists } from './lib/starterContent'
+import { flushDatabase, queueDatabaseWrite, readDatabase } from './lib/db'
 import { loadState, saveState, type PersistedState } from './lib/storage'
 import { localDayKey } from './lib/stats'
 import type {
@@ -78,11 +79,38 @@ function toWord(pair: ParsedPair): Word | null {
 }
 
 export function StoreProvider({ children }: { children: ReactNode }) {
-  const [state, setState] = useState<PersistedState>(() => loadState())
+  const [initial] = useState(loadState)
+  const [state, setState] = useState<PersistedState>(initial.state)
 
+  // The database is authoritative. If it holds a newer snapshot than the boot
+  // cache (for example after the browser cleared localStorage), restore it.
+  useEffect(() => {
+    let cancelled = false
+    void readDatabase().then((snapshot) => {
+      if (cancelled || !snapshot || snapshot.savedAt <= initial.savedAt) return
+      setState(snapshot.state)
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [initial.savedAt])
+
+  // Every change lands in the database and refreshes the fast boot cache.
   useEffect(() => {
     saveState(state)
+    queueDatabaseWrite(state)
   }, [state])
+
+  // Never lose the last edit when the tab is closed or hidden.
+  useEffect(() => {
+    const flush = () => flushDatabase()
+    window.addEventListener('pagehide', flush)
+    window.addEventListener('visibilitychange', flush)
+    return () => {
+      window.removeEventListener('pagehide', flush)
+      window.removeEventListener('visibilitychange', flush)
+    }
+  }, [])
 
   const patchSettings = useCallback((patch: Partial<AppSettings>) => {
     setState((current) => ({ ...current, settings: { ...current.settings, ...patch } }))

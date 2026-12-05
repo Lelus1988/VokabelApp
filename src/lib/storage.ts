@@ -10,27 +10,48 @@ export interface PersistedState {
   settings: AppSettings
 }
 
-export function loadState(): PersistedState {
+export interface LoadedState {
+  state: PersistedState
+  /** When the cache was written (0 when empty) – the database wins if newer. */
+  savedAt: number
+}
+
+function normalize(parsed: Partial<PersistedState>): PersistedState {
+  return {
+    lists: Array.isArray(parsed.lists) ? parsed.lists : [],
+    progress: parsed.progress ?? {},
+    settings: mergeSettings(parsed.settings),
+  }
+}
+
+/**
+ * Synchronous read of the boot cache so the first paint already has the theme,
+ * device profile and content. The authoritative copy lives in the database
+ * (see lib/db.ts); this cache is refreshed after every change.
+ */
+export function loadState(): LoadedState {
   try {
     const raw = localStorage.getItem(KEY)
     if (raw) {
-      const parsed = JSON.parse(raw) as Partial<PersistedState>
+      const parsed = JSON.parse(raw) as Partial<PersistedState> & { savedAt?: number }
       return {
-        lists: Array.isArray(parsed.lists) ? parsed.lists : [],
-        progress: parsed.progress ?? {},
-        settings: mergeSettings(parsed.settings),
+        state: normalize(parsed),
+        savedAt: typeof parsed.savedAt === 'number' ? parsed.savedAt : 0,
       }
     }
   } catch {
-    // Corrupt storage: start fresh instead of crashing the app.
+    // Corrupt cache: the database below still holds the real data.
   }
-  return { lists: [], progress: {}, settings: mergeSettings(undefined) }
+  return { state: normalize({}), savedAt: 0 }
 }
 
-export function saveState(state: PersistedState): void {
+/** Writes the boot cache and returns the timestamp of this snapshot. */
+export function saveState(state: PersistedState): number {
+  const savedAt = Date.now()
   try {
-    localStorage.setItem(KEY, JSON.stringify(state))
+    localStorage.setItem(KEY, JSON.stringify({ ...state, savedAt }))
   } catch {
-    // Storage full or unavailable (private mode) – the session keeps working in memory.
+    // Cache full or unavailable (private mode) – the database still holds the data.
   }
+  return savedAt
 }

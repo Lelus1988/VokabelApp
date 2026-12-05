@@ -118,8 +118,9 @@ export function BackupPanel({ compact = false }: { compact?: boolean }) {
       {!compact && (
         <p className="flex items-start gap-2 text-[12px] leading-relaxed text-subtle">
           <HardDrive className="mt-0.5 size-3.5 shrink-0" />
-          Deine Daten liegen nur auf diesem Gerät. Ein Import ersetzt die aktuellen Listen und den
-          Lernstand; exportiere vorher zur Sicherheit ein Backup.
+          Alle Listen, Vokabeln, Lernstände und Einstellungen liegen in der lokalen Datenbank dieses
+          Geräts (IndexedDB) und bleiben dort auch nach einem Neustart erhalten. Ein Import ersetzt die
+          aktuellen Listen und den Lernstand; exportiere vorher zur Sicherheit ein Backup.
         </p>
       )}
     </div>
