@@ -1,15 +1,32 @@
-import { useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { ArrowLeft, ArrowRight, BookOpen, Check, Moon, Palette, Sparkles, Sun, UserRound, Wand2 } from 'lucide-react'
+import {
+  ArrowLeft,
+  ArrowRight,
+  BookOpen,
+  Check,
+  GraduationCap,
+  Moon,
+  Palette,
+  Sparkles,
+  Sun,
+  UserRound,
+  Wand2,
+} from 'lucide-react'
 import { useStore } from '../store'
 import { Button } from './ui'
-import { LanguagePicker, GradePicker, SchoolTypePicker } from './profile/ProfileFields'
+import { LanguagePicker, GradePicker, SchoolTypePicker, DevicePicker } from './profile/ProfileFields'
 import { AccentPicker, BackgroundField, ThemeCards } from './design/DesignFields'
 import { getDifficulty, profileSummary } from '../lib/difficulty'
 import { getLanguage } from '../lib/languages'
+import { detectDeviceKind, resolveDeviceKind } from '../lib/device'
+import type { DeviceChoice } from '../types'
+
+const NAME_HINTS = ['Emilio', 'Oliver', 'Fine', 'Levi']
 
 const STEPS = [
-  { title: 'Dein Profil', icon: <UserRound className="size-4" /> },
+  { title: 'Du & Gerät', icon: <UserRound className="size-4" /> },
+  { title: 'Dein Profil', icon: <GraduationCap className="size-4" /> },
   { title: 'Deine Sprachen', icon: <BookOpen className="size-4" /> },
   { title: 'Dein Design', icon: <Palette className="size-4" /> },
 ]
@@ -20,6 +37,44 @@ export function Onboarding() {
   const { design } = settings
 
   const [step, setStep] = useState(0)
+  const [name, setName] = useState(settings.profile.name)
+  const [device, setDevice] = useState<DeviceChoice>(settings.profile.device)
+  const [hintIndex, setHintIndex] = useState(0)
+  const [hintVisible, setHintVisible] = useState(true)
+
+  // While the name field is empty, its hint cycles through sample names and
+  // fades out before each change so the swap never looks like a jump.
+  useEffect(() => {
+    if (name.trim()) return
+    setHintVisible(true)
+    // The fade length comes from the motion level, so the next name only swaps
+    // in once the previous one has fully faded away.
+    const fadeMs = () => {
+      const value = Number.parseFloat(
+        getComputedStyle(document.documentElement).getPropertyValue('--motion-fade'),
+      )
+      return Number.isFinite(value) ? value : 620
+    }
+    let swap: number | undefined
+    const timer = window.setInterval(() => {
+      setHintVisible(false)
+      swap = window.setTimeout(() => {
+        setHintIndex((index) => (index + 1) % NAME_HINTS.length)
+        setHintVisible(true)
+      }, fadeMs() + 60)
+    }, 4800)
+    return () => {
+      window.clearInterval(timer)
+      if (swap) window.clearTimeout(swap)
+    }
+  }, [name])
+  const [detected] = useState(detectDeviceKind)
+
+  // Preview the chosen device profile while the onboarding is open.
+  useEffect(() => {
+    document.documentElement.dataset.device = resolveDeviceKind(device)
+  }, [device])
+
   const [grade, setGrade] = useState(settings.profile.grade)
   const [schoolType, setSchoolType] = useState(settings.profile.schoolType)
   const [languages, setLanguages] = useState<string[]>(
@@ -27,8 +82,33 @@ export function Onboarding() {
   )
   const [error, setError] = useState('')
 
+  // All steps live in one horizontal track. The active page defines the height,
+  // measured so the card grows or shrinks smoothly instead of jumping.
+  const trackRef = useRef<HTMLDivElement>(null)
+  const [trackHeight, setTrackHeight] = useState<number>()
+
+  useLayoutEffect(() => {
+    const panel = trackRef.current?.children[step] as HTMLElement | undefined
+    if (!panel) return
+    const measure = () => setTrackHeight(panel.offsetHeight)
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(panel)
+    return () => observer.disconnect()
+  }, [step])
+
+  // Keep keyboard focus with the page that just slid in instead of dropping it on <body>.
+  // Only react to real step changes, so the first page keeps its field autofocus.
+  const lastStep = useRef(step)
+  useEffect(() => {
+    if (lastStep.current === step) return
+    lastStep.current = step
+    const panel = trackRef.current?.children[step] as HTMLElement | undefined
+    panel?.focus({ preventScroll: true })
+  }, [step])
+
   const preview = getDifficulty(
-    { onboarded: false, grade, schoolType, languages },
+    { onboarded: false, name, device, grade, schoolType, languages },
     { answered: 0, correct: 0, daily: {} },
   )
 
@@ -40,7 +120,11 @@ export function Onboarding() {
   }
 
   const next = () => {
-    if (step === 1 && languages.length === 0) {
+    if (step === 0 && !name.trim()) {
+      setError('Sag mir bitte kurz, wie du heißt.')
+      return
+    }
+    if (step === 2 && languages.length === 0) {
       setError('Wähle mindestens eine Sprache aus.')
       return
     }
@@ -48,12 +132,12 @@ export function Onboarding() {
       setStep((value) => value + 1)
       return
     }
-    completeOnboarding({ grade, schoolType, languages })
+    completeOnboarding({ name, device, grade, schoolType, languages })
     navigate('/', { replace: true })
   }
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden px-4 py-8 sm:px-6">
+    <div className="app-screen relative flex items-center justify-center overflow-hidden px-4 py-8 sm:px-6">
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
         <div className="animate-drift absolute -left-32 -top-24 size-[420px] rounded-full bg-accent/15 blur-3xl" />
         <div className="animate-drift absolute -bottom-32 -right-24 size-[380px] rounded-full bg-accent-strong/10 blur-3xl" />
@@ -67,7 +151,7 @@ export function Onboarding() {
             </div>
             <div>
               <p className="text-[15px] font-extrabold leading-tight tracking-tight text-ink">Vokabula</p>
-              <p className="text-[11px] font-medium text-muted">Dein Einstieg</p>
+              <p className="text-[12px] font-medium text-muted">Dein Einstieg</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
@@ -96,7 +180,7 @@ export function Onboarding() {
                 </button>
               ))}
             </div>
-            <span className="hidden rounded-full bg-surface/80 px-3 py-1 text-[11px] font-semibold text-muted ring-1 ring-line sm:block">
+            <span className="hidden rounded-full bg-surface/80 px-3 py-1 text-[12px] font-semibold text-muted ring-1 ring-line sm:block">
               Schritt {step + 1} von {STEPS.length}
             </span>
           </div>
@@ -109,9 +193,13 @@ export function Onboarding() {
                 const active = index === step
                 const done = index < step
                 return (
-                  <div key={item.title} className="flex items-center gap-2">
+                  <div
+                    key={item.title}
+                    aria-current={active ? 'step' : undefined}
+                    className="flex items-center gap-2"
+                  >
                     <span
-                      className={`grid size-7 place-items-center rounded-full text-[11px] font-bold transition ${
+                      className={`grid size-7 place-items-center rounded-full text-[12px] font-bold transition ${
                         active
                           ? 'bg-accent text-on-accent'
                           : done
@@ -134,12 +222,68 @@ export function Onboarding() {
             </div>
           </div>
 
-          <div key={step} className="animate-fade-up px-5 py-6 sm:px-8 sm:py-8">
-            {step === 0 && (
+          <div className="onboarding-track" style={{ height: trackHeight }}>
+            <div
+              ref={trackRef}
+              className="onboarding-track-inner flex items-start"
+              style={{ transform: `translate3d(-${step * 100}%, 0, 0)` }}
+            >
+              <div
+                className="w-full shrink-0 px-5 py-6 focus:outline-none sm:px-8 sm:py-8"
+                tabIndex={-1}
+                inert={step !== 0}
+              >
               <div className="space-y-6">
                 <div>
                   <h1 className="text-xl font-extrabold tracking-tight text-ink sm:text-2xl">
-                    Schön, dass du da bist.
+                    Wie heißt du?
+                  </h1>
+                  <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-muted">
+                    Ich begrüße dich beim Lernen mit deinem Namen. Sag mir außerdem, auf welchem Gerät du
+                    lernst – danach richten sich Schriftgröße und Seitenverhältnis.
+                  </p>
+                </div>
+                <div>
+                  <label className="label" htmlFor="onboarding-name">
+                    Dein Name
+                  </label>
+                  <div className="relative">
+                    <input
+                      id="onboarding-name"
+                      autoFocus
+                      className="field"
+                      maxLength={30}
+                      value={name}
+                      onChange={(event) => {
+                        setName(event.target.value)
+                        setError('')
+                      }}
+                      onKeyDown={(event) => event.key === 'Enter' && next()}
+                    />
+                    <span
+                      aria-hidden
+                      className={`name-hint pointer-events-none absolute inset-y-0 left-[0.95rem] flex items-center text-sm text-subtle ${
+                        !name && hintVisible ? 'opacity-100' : 'opacity-0'
+                      }`}
+                    >
+                      z. B. {NAME_HINTS[hintIndex]}
+                    </span>
+                  </div>
+                </div>
+                <DevicePicker value={device} onChange={setDevice} detected={detected} />
+                {error && <p className="text-xs font-semibold text-danger-ink">{error}</p>}
+              </div>
+              </div>
+
+              <div
+                className="w-full shrink-0 px-5 py-6 focus:outline-none sm:px-8 sm:py-8"
+                tabIndex={-1}
+                inert={step !== 1}
+              >
+              <div className="space-y-6">
+                <div>
+                  <h1 className="text-xl font-extrabold tracking-tight text-ink sm:text-2xl">
+                    Schön, dass du da bist{name.trim() ? `, ${name.trim()}` : ''}.
                   </h1>
                   <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-muted">
                     Sag mir kurz, wo du stehst. Damit passe ich Vokabeln, Hinweise und die Schwierigkeit der
@@ -149,18 +293,22 @@ export function Onboarding() {
                 <GradePicker value={grade} onChange={setGrade} />
                 <SchoolTypePicker value={schoolType} onChange={setSchoolType} />
                 <div className="flex flex-wrap items-center gap-2 rounded-xl bg-surface-2 px-3.5 py-3">
-                  <span className="text-[11px] font-semibold uppercase tracking-wide text-subtle">Dein Niveau</span>
-                  <span className="rounded-full bg-accent-soft px-2.5 py-1 text-[11px] font-bold text-accent">
+                  <span className="text-[12px] font-semibold uppercase tracking-wide text-subtle">Dein Niveau</span>
+                  <span className="rounded-full bg-accent-soft px-2.5 py-1 text-[12px] font-bold text-accent">
                     {preview.label}
                   </span>
-                  <span className="text-[11px] text-muted">
-                    {profileSummary({ onboarded: false, grade, schoolType, languages })} · {preview.description}
+                  <span className="text-[12px] text-muted">
+                    {profileSummary({ onboarded: false, name, device, grade, schoolType, languages })} · {preview.description}
                   </span>
                 </div>
               </div>
-            )}
+              </div>
 
-            {step === 1 && (
+              <div
+                className="w-full shrink-0 px-5 py-6 focus:outline-none sm:px-8 sm:py-8"
+                tabIndex={-1}
+                inert={step !== 2}
+              >
               <div className="space-y-6">
                 <div>
                   <h1 className="text-xl font-extrabold tracking-tight text-ink sm:text-2xl">
@@ -173,16 +321,20 @@ export function Onboarding() {
                 </div>
                 <LanguagePicker selected={languages} onToggle={toggleLanguage} />
                 {languages.length > 0 && (
-                  <div className="rounded-xl bg-surface-2 px-3.5 py-3 text-[11px] leading-relaxed text-muted">
+                  <div className="rounded-xl bg-surface-2 px-3.5 py-3 text-[12px] leading-relaxed text-muted">
                     Deine Auswahl: {languages.map((code) => getLanguage(code).name).join(', ')}. Alles auf
                     Deutsch als Zielsprache – die Richtung kannst du beim Lernen jederzeit umdrehen.
                   </div>
                 )}
                 {error && <p className="text-xs font-semibold text-danger-ink">{error}</p>}
               </div>
-            )}
+              </div>
 
-            {step === 2 && (
+              <div
+                className="w-full shrink-0 px-5 py-6 focus:outline-none sm:px-8 sm:py-8"
+                tabIndex={-1}
+                inert={step !== 3}
+              >
               <div className="space-y-6">
                 <div>
                   <h1 className="text-xl font-extrabold tracking-tight text-ink sm:text-2xl">
@@ -204,13 +356,14 @@ export function Onboarding() {
                     })
                   }
                 />
-                <div className="flex flex-wrap items-center gap-2 rounded-xl bg-surface-2 px-3.5 py-3 text-[11px] text-muted">
+                <div className="flex flex-wrap items-center gap-2 rounded-xl bg-surface-2 px-3.5 py-3 text-[12px] text-muted">
                   <Sparkles className="size-3.5 text-accent" />
-                  {profileSummary({ onboarded: false, grade, schoolType, languages })} ·{' '}
+                  {profileSummary({ onboarded: false, name, device, grade, schoolType, languages })} ·{' '}
                   {languages.map((code) => getLanguage(code).name).join(', ')} · {preview.label}
                 </div>
               </div>
-            )}
+              </div>
+            </div>
           </div>
 
           <div className="flex items-center justify-between gap-3 border-t border-line px-5 py-4 sm:px-8">
@@ -234,7 +387,7 @@ export function Onboarding() {
           </div>
         </div>
 
-        <p className="mx-auto mt-4 w-fit rounded-full bg-surface/80 px-3.5 py-1.5 text-center text-[11px] leading-relaxed text-muted backdrop-blur">
+        <p className="mx-auto mt-4 w-fit rounded-full bg-surface/80 px-3.5 py-1.5 text-center text-[12px] leading-relaxed text-muted backdrop-blur">
           Deine Angaben bleiben lokal auf diesem Gerät. Du kannst sie jederzeit in den Einstellungen ändern.
         </p>
       </div>

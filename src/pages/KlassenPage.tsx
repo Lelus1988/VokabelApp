@@ -47,7 +47,7 @@ export default function KlassenPage() {
         <div className="absolute -right-10 -top-12 size-40 rounded-full bg-white/10 blur-2xl" />
         <div className="relative flex items-start justify-between gap-3">
           <div>
-            <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-on-accent/70">
+            <p className="text-[12px] font-extrabold uppercase tracking-[0.16em] text-on-accent/70">
               Klasse {settings.profile.grade}
             </p>
             <h2 className="mt-1 text-[28px] font-black leading-none tracking-tight">
@@ -65,7 +65,7 @@ export default function KlassenPage() {
         </div>
 
         <div className="relative mt-5 rounded-2xl bg-black/10 p-3.5 backdrop-blur-sm">
-          <div className="flex items-center justify-between text-[11px] font-bold">
+          <div className="flex items-center justify-between text-[12px] font-bold">
             <span className="text-on-accent/80">Dein Fortschritt</span>
             <span>{percent}%</span>
           </div>
@@ -75,7 +75,7 @@ export default function KlassenPage() {
               style={{ width: `${percent}%` }}
             />
           </div>
-          <p className="mt-2 text-[10px] font-semibold text-on-accent/75">
+          <p className="mt-2 text-[12px] font-semibold text-on-accent/75">
             {knownWords} von {totalWords} Vokabeln gelernt
           </p>
         </div>
@@ -89,13 +89,13 @@ export default function KlassenPage() {
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
               <h2 className="text-[14px] font-extrabold">Niveau {difficulty.label}</h2>
-              <span className="inline-flex items-center gap-1 rounded-full bg-warn-soft px-2 py-0.5 text-[10px] font-extrabold text-warn-ink">
+              <span className="inline-flex items-center gap-1 rounded-full bg-warn-soft px-2 py-0.5 text-[12px] font-extrabold text-warn-ink">
                 <Sparkles className="size-3" />
                 automatisch
               </span>
             </div>
-            <p className="mt-1 text-[11px] leading-relaxed text-muted">{difficulty.description}</p>
-            <p className="mt-2 text-[10px] font-semibold text-subtle">
+            <p className="mt-1 text-[12px] leading-relaxed text-muted">{difficulty.description}</p>
+            <p className="mt-2 text-[12px] font-semibold text-subtle">
               {settings.stats.answered} Antworten ·{' '}
               {settings.stats.answered
                 ? Math.round((settings.stats.correct / settings.stats.answered) * 100)
@@ -111,7 +111,7 @@ export default function KlassenPage() {
           <h2 className="text-[18px] font-black tracking-tight">Deine Kurse</h2>
           <button
             onClick={() => navigate('/')}
-            className="inline-flex items-center gap-1 rounded-full bg-surface px-3 py-1.5 text-[11px] font-extrabold text-ink ring-1 ring-line transition hover:bg-surface-2"
+            className="inline-flex items-center gap-1 rounded-full bg-surface px-3 py-1.5 text-[12px] font-extrabold text-ink ring-1 ring-line transition hover:bg-surface-2"
           >
             <Plus className="size-3.5" />
             Neu
@@ -147,12 +147,12 @@ export default function KlassenPage() {
                     </span>
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-[13px] font-extrabold">{list.name}</p>
-                      <p className="mt-0.5 text-[10px] font-semibold text-subtle">
+                      <p className="mt-0.5 text-[12px] font-semibold text-subtle">
                         {getLanguage(list.sourceLang).flag} {getLanguage(list.sourceLang).name} →{' '}
                         {getLanguage(list.targetLang).flag} {getLanguage(list.targetLang).name}
                       </p>
                     </div>
-                    <span className="shrink-0 rounded-full bg-surface-2 px-2.5 py-1 text-[10px] font-extrabold text-muted">
+                    <span className="shrink-0 rounded-full bg-surface-2 px-2.5 py-1 text-[12px] font-extrabold text-muted">
                       {mastery.percent}%
                     </span>
                   </div>

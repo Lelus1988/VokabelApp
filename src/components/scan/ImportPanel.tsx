@@ -138,7 +138,7 @@ export function ImportPanel({ pairs, suggested }: { pairs: ParsedPair[]; suggest
       </div>
 
       {error && (
-        <p className="mt-3 rounded-lg bg-warn-soft px-3 py-2 text-[11px] font-medium leading-relaxed text-warn-ink">
+        <p className="mt-3 rounded-lg bg-warn-soft px-3 py-2 text-[12px] font-medium leading-relaxed text-warn-ink">
           {error}
         </p>
       )}

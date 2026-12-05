@@ -52,7 +52,7 @@ export default function UpgradePage() {
             <Crown className="size-7" />
           </span>
           <div>
-            <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wide">
+            <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-1 text-[12px] font-extrabold uppercase tracking-wide">
               <Sparkles className="size-3" />
               Aktuell freigeschaltet
             </span>
@@ -80,7 +80,7 @@ export default function UpgradePage() {
             </span>
             <div className="min-w-0 flex-1">
               <p className="text-[13px] font-extrabold">{feature.title}</p>
-              <p className="mt-0.5 text-[11px] leading-relaxed text-muted">{feature.text}</p>
+              <p className="mt-0.5 text-[12px] leading-relaxed text-muted">{feature.text}</p>
             </div>
             <span className="mt-1 grid size-6 shrink-0 place-items-center rounded-full bg-ok-soft text-ok-ink">
               <Check className="size-3.5" />
@@ -90,7 +90,7 @@ export default function UpgradePage() {
       </section>
 
       <section className="card mt-4 p-4">
-        <p className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-subtle">
+        <p className="text-[12px] font-extrabold uppercase tracking-[0.12em] text-subtle">
           Gut zu wissen
         </p>
         <p className="mt-2 text-[12px] leading-relaxed text-muted">

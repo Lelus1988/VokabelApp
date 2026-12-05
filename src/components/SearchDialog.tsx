@@ -59,7 +59,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
 
       <div className="mt-5 space-y-5">
         <section>
-          <p className="mb-2 text-[11px] font-extrabold uppercase tracking-[0.12em] text-subtle">
+          <p className="mb-2 text-[12px] font-extrabold uppercase tracking-[0.12em] text-subtle">
             {needle ? 'Listen' : 'Deine Listen'}
           </p>
           {matchingLists.length === 0 ? (
@@ -79,7 +79,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-sm font-bold text-ink">{list.name}</span>
-                    <span className="block text-[11px] text-muted">
+                    <span className="block text-[12px] text-muted">
                       {getLanguage(list.sourceLang).flag} {getLanguage(list.sourceLang).name} →{' '}
                       {getLanguage(list.targetLang).name} · {list.words.length} Vokabeln
                     </span>
@@ -92,7 +92,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
 
         {needle && (
           <section>
-            <p className="mb-2 text-[11px] font-extrabold uppercase tracking-[0.12em] text-subtle">
+            <p className="mb-2 text-[12px] font-extrabold uppercase tracking-[0.12em] text-subtle">
               Vokabeln
             </p>
             {matchingWords.length === 0 ? (
@@ -109,7 +109,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
                   >
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-sm font-bold text-ink">{word.term}</span>
-                      <span className="block truncate text-[11px] text-muted">
+                      <span className="block truncate text-[12px] text-muted">
                         {word.translation} · {list.name}
                       </span>
                     </span>

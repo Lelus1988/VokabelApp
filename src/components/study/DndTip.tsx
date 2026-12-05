@@ -19,8 +19,8 @@ export function DndTip({ device, compact = false }: { device: DeviceInfo; compac
           </div>
           <ol className="mt-2 space-y-1.5">
             {device.dndSteps.map((step, index) => (
-              <li key={step} className="flex gap-2 text-[11px] leading-relaxed text-muted">
-                <span className="grid size-4 shrink-0 place-items-center rounded-full bg-surface text-[9px] font-bold text-muted">
+              <li key={step} className="flex gap-2 text-[12px] leading-relaxed text-muted">
+                <span className="grid size-4 shrink-0 place-items-center rounded-full bg-surface text-[12px] font-bold text-muted">
                   {index + 1}
                 </span>
                 {step}
@@ -28,7 +28,7 @@ export function DndTip({ device, compact = false }: { device: DeviceInfo; compac
             ))}
           </ol>
           {!compact && (
-            <p className="mt-2 text-[10px] leading-relaxed text-subtle">
+            <p className="mt-2 text-[12px] leading-relaxed text-subtle">
               Eine Web-App kann den Systemmodus nicht selbst umschalten – der kurze Griff lohnt sich aber.
             </p>
           )}

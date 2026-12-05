@@ -27,7 +27,7 @@ export function PairReview({
         <div className="divide-y divide-line">
           {pairs.map((pair, index) => (
             <div key={index} className="flex items-start gap-2 px-3 py-2.5 sm:px-4">
-              <span className="w-5 pt-2 text-right text-[11px] font-semibold text-subtle">{index + 1}</span>
+              <span className="w-5 pt-2 text-right text-[12px] font-semibold text-subtle">{index + 1}</span>
               <div className="grid flex-1 gap-1.5 sm:grid-cols-2">
                 <input
                   className="field py-2 text-sm"
@@ -66,7 +66,7 @@ export function PairReview({
           <summary className="cursor-pointer font-semibold">
             {skipped.length} Zeile{skipped.length === 1 ? '' : 'n'} ohne erkennbares Paar
           </summary>
-          <ul className="mt-2 space-y-1 pl-4 text-[11px] leading-relaxed text-warn-ink">
+          <ul className="mt-2 space-y-1 pl-4 text-[12px] leading-relaxed text-warn-ink">
             {skipped.slice(0, 8).map((line) => (
               <li key={line} className="list-disc">
                 {line}

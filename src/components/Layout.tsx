@@ -37,7 +37,7 @@ function TabItem({
             {icon}
           </span>
           <span
-            className={`text-[10px] font-bold leading-none tracking-tight transition ${
+            className={`text-[12px] font-bold leading-none tracking-tight transition ${
               isActive ? 'text-accent' : 'text-subtle'
             }`}
           >
@@ -66,8 +66,8 @@ export function Layout({ children }: { children: ReactNode }) {
   }, [location.pathname])
 
   return (
-    <div className="min-h-screen bg-canvas">
-      <div className="relative mx-auto flex min-h-screen w-full max-w-[560px] flex-col bg-canvas lg:border-x lg:border-line/70 lg:shadow-[0_0_90px_-46px_rgba(70,40,20,0.55)]">
+    <div className="app-screen bg-canvas">
+      <div className="app-screen relative mx-auto flex w-full max-w-[var(--app-width)] flex-col bg-canvas lg:border-x lg:border-line/70 lg:shadow-[0_0_90px_-46px_rgba(70,40,20,0.55)]">
         <header
           data-app-header
           className="sticky top-0 z-20 flex items-center justify-between gap-2 bg-canvas/92 px-4 pb-3 pt-4 backdrop-blur-xl"
@@ -80,7 +80,7 @@ export function Layout({ children }: { children: ReactNode }) {
               Vokabula
             </span>
             {settings.studyMode && (
-              <span className="rounded-full bg-accent-soft px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-wide text-accent">
+              <span className="rounded-full bg-accent-soft px-2 py-0.5 text-[12px] font-extrabold uppercase tracking-wide text-accent">
                 Fokus
               </span>
             )}
@@ -108,9 +108,11 @@ export function Layout({ children }: { children: ReactNode }) {
             <NavLink
               to="/einstellungen"
               aria-label="Profil und Einstellungen"
-              className="grid size-9 place-items-center rounded-full bg-surface-2 text-[11px] font-black text-ink ring-1 ring-line transition hover:bg-surface-3"
+              className="grid size-9 place-items-center rounded-full bg-surface-2 text-[12px] font-black text-ink ring-1 ring-line transition hover:bg-surface-3"
             >
-              {settings.profile.grade}
+              {settings.profile.name.trim()
+                ? settings.profile.name.trim().charAt(0).toUpperCase()
+                : settings.profile.grade}
             </NavLink>
           </div>
         </header>
@@ -125,7 +127,7 @@ export function Layout({ children }: { children: ReactNode }) {
 
         <nav
           data-app-nav
-          className="fixed inset-x-0 bottom-0 z-30 mx-auto w-full max-w-[560px] border-t border-line/80 bg-surface/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-12px_35px_-30px_rgba(70,40,20,0.55)] backdrop-blur-xl"
+          className="fixed inset-x-0 bottom-0 z-30 mx-auto w-full max-w-[var(--app-width)] border-t border-line/80 bg-surface/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-12px_35px_-30px_rgba(70,40,20,0.55)] backdrop-blur-xl"
         >
           <div className="grid grid-cols-4 px-2 pb-1.5 pt-2">
             {TABS.map((tab) => (

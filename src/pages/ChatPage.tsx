@@ -128,7 +128,7 @@ export default function ChatPage() {
                 Lerncoach
                 <Badge tone="emerald">lokal</Badge>
               </p>
-              <p className="text-[11px] text-muted">Niveau {difficulty.label} · {profileSummary(profile)}</p>
+              <p className="text-[12px] text-muted">Niveau {difficulty.label} · {profileSummary(profile)}</p>
             </div>
           </div>
 
@@ -138,7 +138,7 @@ export default function ChatPage() {
                 key={tone.value}
                 onClick={() => changeTone(tone.value)}
                 aria-pressed={chatTone === tone.value}
-                className={`rounded-lg px-2.5 py-1.5 text-[11px] font-semibold transition ${
+                className={`rounded-lg px-2.5 py-1.5 text-[12px] font-semibold transition ${
                   chatTone === tone.value
                     ? 'bg-accent-soft text-accent'
                     : 'text-subtle hover:bg-surface-2 hover:text-ink'
@@ -195,7 +195,7 @@ export default function ChatPage() {
               <button
                 key={suggestion}
                 onClick={() => send(suggestion)}
-                className="rounded-full border border-line bg-surface px-3 py-1.5 text-[11px] font-semibold text-muted transition hover:border-accent/30 hover:bg-accent-soft hover:text-accent"
+                className="rounded-full border border-line bg-surface px-3 py-1.5 text-[12px] font-semibold text-muted transition hover:border-accent/30 hover:bg-accent-soft hover:text-accent"
               >
                 {suggestion}
               </button>
@@ -234,7 +234,7 @@ export default function ChatPage() {
         </form>
       </div>
 
-      <p className="mt-3 px-1 text-[11px] leading-relaxed text-subtle">
+      <p className="mt-3 px-1 text-[12px] leading-relaxed text-subtle">
         Der Coach antwortet lokal aus deinen Vokabeln und Lernregeln – ohne Cloud, ohne Kosten. Er passt
         Erklärungen an Klasse {profile.grade} und {profile.schoolType === 'gymnasium' ? 'das Gymnasium' : 'deine Schulform'} an.
       </p>

@@ -94,7 +94,7 @@ export function ReadAloudModal({ open, onClose }: { open: boolean; onClose: () =
                   <div key={word.id} className="flex items-center gap-2 px-3 py-2.5">
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-sm font-bold text-ink">{word.term}</p>
-                      <p className="truncate text-[11px] text-muted">{word.translation}</p>
+                      <p className="truncate text-[12px] text-muted">{word.translation}</p>
                     </div>
                     <button
                       onClick={() => speak(word.term, selected.sourceLang)}
@@ -108,7 +108,7 @@ export function ReadAloudModal({ open, onClose }: { open: boolean; onClose: () =
                       aria-label={`${word.translation} vorlesen`}
                       className="grid size-8 shrink-0 place-items-center rounded-full bg-accent-soft text-accent transition hover:bg-accent/15"
                     >
-                      <span className="text-[11px] font-black" aria-hidden>
+                      <span className="text-[12px] font-black" aria-hidden>
                         {getLanguage(selected.targetLang).flag}
                       </span>
                     </button>
@@ -116,7 +116,7 @@ export function ReadAloudModal({ open, onClose }: { open: boolean; onClose: () =
                 ))}
               </div>
 
-              <p className="flex items-start gap-2 text-[11px] leading-relaxed text-subtle">
+              <p className="flex items-start gap-2 text-[12px] leading-relaxed text-subtle">
                 <Info className="mt-0.5 size-3.5 shrink-0" />
                 Die Stimmen kommen von deinem Browser. Die Aussprache kann je nach Gerät etwas
                 variieren.

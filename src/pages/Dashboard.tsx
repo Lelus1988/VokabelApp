@@ -55,6 +55,7 @@ export default function Dashboard() {
   const { lists, progress, settings, createList, deleteList } = useStore()
   const navigate = useNavigate()
   const difficulty = getDifficulty(settings.profile, settings.stats)
+  const greetingName = settings.profile.name.trim()
 
   const [creating, setCreating] = useState(false)
   const [deleteTarget, setDeleteTarget] = useState<string | null>(null)
@@ -120,19 +121,23 @@ export default function Dashboard() {
 
   return (
     <div className="pb-2">
-      <div className="mb-3 flex items-center justify-between gap-2">
-        <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-subtle">
-          Dein Lernbereich
-        </p>
+      <div className="mb-3 flex items-end justify-between gap-2">
+        <div className="min-w-0">
+          <p className="text-[12px] font-extrabold uppercase tracking-[0.16em] text-subtle">
+            Dein Lernbereich
+          </p>
+          <h1 className="mt-1 truncate text-[20px] font-black tracking-tight text-ink">
+            Hallo{greetingName ? `, ${greetingName}` : ''}!
+          </h1>
+        </div>
         <button
           onClick={() => navigate('/scan')}
-          className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1.5 text-[11px] font-extrabold text-ink ring-1 ring-line transition hover:bg-surface-2"
+          className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1.5 text-[12px] font-extrabold text-ink ring-1 ring-line transition hover:bg-surface-2"
         >
           <ScanLine className="size-3.5 text-accent" />
           Scannen
         </button>
       </div>
-      <h1 className="sr-only">Startseite</h1>
 
       <div className="-mx-1 flex items-center gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {uniqueLangs.map((code) => {
@@ -169,7 +174,7 @@ export default function Dashboard() {
         className="mt-2 flex w-full items-center gap-2 rounded-2xl bg-accent-soft px-3.5 py-2.5 text-left transition hover:bg-accent/15"
       >
         <Sparkles className="size-3.5 shrink-0 text-accent" />
-        <span className="min-w-0 flex-1 text-[11px] font-extrabold text-accent">
+        <span className="min-w-0 flex-1 text-[12px] font-extrabold text-accent">
           {profileSummary(settings.profile)} · Niveau {difficulty.label}
         </span>
         <ChevronRight className="size-3.5 shrink-0 text-accent" />
@@ -186,18 +191,18 @@ export default function Dashboard() {
             className="absolute inset-0 size-full object-cover transition duration-500 group-hover:scale-[1.03]"
           />
           <div className="absolute inset-0 bg-[#f4610b]/40" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#7e2b02]/95 via-[#a33a04]/35 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#4a1900]/96 via-[#8a3204]/55 to-[#b84304]/15" />
           <span className="absolute right-3 top-3 grid size-8 place-items-center rounded-full bg-white/20 text-white backdrop-blur-sm">
             <ArrowRight className="size-4" />
           </span>
           <div className="absolute inset-x-0 bottom-0 p-4 text-white">
-            <p className="text-[9px] font-extrabold uppercase tracking-[0.16em] text-white/75">
+            <p className="text-[12px] font-extrabold uppercase tracking-[0.14em] text-white">
               {featured ? 'Weiterlernen' : 'Loslegen'}
             </p>
             <p className="mt-1 line-clamp-2 text-[16px] font-black leading-tight">
               {featured?.name ?? 'Erste Lektion'}
             </p>
-            <p className="mt-0.5 text-[11px] font-semibold text-white/80">
+            <p className="mt-0.5 text-[12px] font-semibold text-white/95">
               {featured?.words.length ?? 0} Vokabeln
             </p>
           </div>
@@ -212,7 +217,7 @@ export default function Dashboard() {
             <ChevronRight className="size-4 text-subtle" />
           </span>
           <ProgressRing percent={percent} size={112} />
-          <span className="rounded-full bg-surface-2 px-3 py-1 text-[11px] font-bold text-muted">
+          <span className="rounded-full bg-surface-2 px-3 py-1 text-[12px] font-bold text-muted">
             {words.length} Vokabeln
           </span>
         </button>
@@ -233,22 +238,22 @@ export default function Dashboard() {
               className="flex flex-col items-center gap-1 rounded-xl bg-surface-2 py-2.5"
             >
               <span className="text-[19px] font-black leading-none text-ink">{index + 1}</span>
-              <span className="text-[10px] font-bold text-subtle">{count}</span>
+              <span className="text-[12px] font-semibold text-muted">{count}</span>
             </span>
           ))}
         </span>
         <span className="mt-3 grid grid-cols-3 divide-x divide-line border-t border-line pt-3 text-center">
           <span className="px-1">
             <span className="block text-[13px] font-black text-ink">{boxes[0]}</span>
-            <span className="text-[10px] font-semibold text-subtle">Ungelernt</span>
+            <span className="text-[12px] font-semibold text-muted">Ungelernt</span>
           </span>
           <span className="px-1">
             <span className="block text-[13px] font-black text-ink">{practising}</span>
-            <span className="text-[10px] font-semibold text-subtle">In Übung</span>
+            <span className="text-[12px] font-semibold text-muted">In Übung</span>
           </span>
           <span className="px-1">
             <span className="block text-[13px] font-black text-ink">{boxes[5]}</span>
-            <span className="text-[10px] font-semibold text-subtle">Gelernt</span>
+            <span className="text-[12px] font-semibold text-muted">Gelernt</span>
           </span>
         </span>
       </button>
@@ -290,12 +295,12 @@ export default function Dashboard() {
             <div className="mx-auto grid size-[62px] place-items-center rounded-full bg-accent text-on-accent shadow-md shadow-accent/20">
               <Flame className="size-7" />
             </div>
-            <p className="mt-2 text-[10px] font-bold text-subtle">Tage Streak</p>
+            <p className="mt-2 text-[12px] font-bold text-subtle">Tage Streak</p>
             <p className="text-[20px] font-black leading-none text-ink">{streak}</p>
           </div>
           <ActivityChart stats={settings.stats} />
         </div>
-        <p className="mt-1 text-[10px] font-semibold text-subtle">
+        <p className="mt-1 text-[12px] font-semibold text-subtle">
           {weekAnswered} Antworten in den letzten 7 Tagen · {accuracy}% richtig
         </p>
       </section>
@@ -305,7 +310,7 @@ export default function Dashboard() {
           <h2 className="text-[18px] font-black tracking-tight">Lektionen</h2>
           <button
             onClick={openCreate}
-            className="inline-flex items-center gap-1 rounded-full bg-surface px-3 py-1.5 text-[11px] font-extrabold text-ink ring-1 ring-line transition hover:bg-surface-2"
+            className="inline-flex items-center gap-1 rounded-full bg-surface px-3 py-1.5 text-[12px] font-extrabold text-ink ring-1 ring-line transition hover:bg-surface-2"
           >
             <Plus className="size-3.5" />
             Neu
@@ -321,12 +326,12 @@ export default function Dashboard() {
               <Plus className="size-5" />
             </span>
             <span className="text-sm font-extrabold">Erste Lektion anlegen</span>
-            <span className="text-[11px] font-semibold text-subtle">
+            <span className="text-[12px] font-semibold text-subtle">
               Per Hand, Scan oder Import
             </span>
           </button>
         ) : (
-          <div className="space-y-2">
+          <div className="stagger space-y-2">
             {languageLists.map((list) => {
               const listKnown = list.words.filter((word) => progress[word.id]?.known).length
               const value = listPercent(list.words.length, listKnown)
@@ -343,7 +348,7 @@ export default function Dashboard() {
                       <span className="block truncate text-[13px] font-extrabold text-ink">
                         {list.name}
                       </span>
-                      <span className="mt-0.5 flex items-center gap-1 text-[10px] font-semibold text-subtle">
+                      <span className="mt-0.5 flex items-center gap-1 text-[12px] font-semibold text-subtle">
                         {list.words.length} Vokabeln
                         <span aria-hidden>·</span>
                         {value}%

@@ -112,7 +112,7 @@ export function ScanSource({ onExtracted }: { onExtracted: (text: string) => voi
                   </option>
                 ))}
               </select>
-              <p className="mt-1.5 text-[11px] text-muted">
+              <p className="mt-1.5 text-[12px] text-muted">
                 Mehrsprachige Vokabellisten: „Deutsch + Englisch“ funktioniert am besten.
               </p>
             </div>
@@ -186,7 +186,7 @@ export function ScanSource({ onExtracted }: { onExtracted: (text: string) => voi
                 <summary className="cursor-pointer text-xs font-semibold text-muted">
                   Erkannten Text anzeigen
                 </summary>
-                <pre className="mt-2 max-h-48 overflow-auto whitespace-pre-wrap text-[11px] leading-relaxed text-muted">
+                <pre className="mt-2 max-h-48 overflow-auto whitespace-pre-wrap text-[12px] leading-relaxed text-muted">
                   {rawText}
                 </pre>
               </details>

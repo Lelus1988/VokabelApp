@@ -40,11 +40,11 @@ export function StudyFocus({ children, onExit }: { children: ReactNode; onExit: 
             </span>
             <div>
               <p className="text-[13px] font-bold text-ink">Fokus-Modus</p>
-              <p className="text-[11px] text-muted">Ablenkungen aus, Konzentration an</p>
+              <p className="text-[12px] text-muted">Ablenkungen aus, Konzentration an</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-surface px-2.5 py-1 text-[11px] font-semibold text-muted ring-1 ring-line">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-surface px-2.5 py-1 text-[12px] font-semibold text-muted ring-1 ring-line">
               <Timer className="size-3" />
               {minutes}:{rest}
             </span>
@@ -64,7 +64,7 @@ export function StudyFocus({ children, onExit }: { children: ReactNode; onExit: 
             <DndTip device={device} compact />
             <button
               onClick={() => setShowTip(false)}
-              className="mt-2 text-[11px] font-semibold text-subtle transition hover:text-ink"
+              className="mt-2 text-[12px] font-semibold text-subtle transition hover:text-ink"
             >
               Hinweis ausblenden
             </button>

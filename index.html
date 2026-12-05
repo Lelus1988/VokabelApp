@@ -13,6 +13,24 @@
         var theme = stored && stored.settings && stored.settings.design && stored.settings.design.theme
         if (theme === 'dark') document.documentElement.classList.add('dark')
         if (theme === 'custom') document.documentElement.classList.add('theme-custom')
+
+        // Device profile before first paint so the layout never jumps.
+        var ua = navigator.userAgent
+        var kind = 'pc'
+        if (/iPad|Tablet|PlayBook|Silk/i.test(ua)) kind = 'tablet'
+        else if (/Android/i.test(ua)) kind = /Mobile/i.test(ua) ? 'handy' : 'tablet'
+        else if (/iPhone|iPod|Windows Phone|IEMobile|Mobile/i.test(ua)) kind = 'handy'
+        else if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) {
+          kind = window.innerWidth < 720 ? 'handy' : 'tablet'
+        }
+        var choice = stored && stored.settings && stored.settings.profile && stored.settings.profile.device
+        if (choice === 'handy' || choice === 'tablet' || choice === 'pc') kind = choice
+        document.documentElement.dataset.device = kind
+
+        // Animation level before first paint.
+        var motion = stored && stored.settings && stored.settings.motion
+        document.documentElement.dataset.motion =
+          motion === 'wenige' || motion === 'viele' ? motion : 'mittel'
       } catch (error) {}
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />

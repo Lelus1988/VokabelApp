@@ -238,20 +238,20 @@ export default function StudyPage() {
             {cardCount} {cardCount === 1 ? 'Karte' : 'Karten'} ·{' '}
             {MODES.find((item) => item.id === mode)?.title}
           </p>
-          <p className="text-[10px] font-semibold text-on-accent/75">
+          <p className="text-[12px] font-semibold text-on-accent/75">
             {chosenLists.length} {chosenLists.length === 1 ? 'Liste' : 'Listen'} ausgewählt
           </p>
         </div>
         <button
           onClick={start}
           disabled={cardCount === 0}
-          className="shrink-0 rounded-xl bg-surface px-4 py-2.5 text-[11px] font-black uppercase tracking-wide text-accent transition hover:bg-surface/90 disabled:opacity-50"
+          className="shrink-0 rounded-xl bg-surface px-4 py-2.5 text-[12px] font-black uppercase tracking-wide text-accent transition hover:bg-surface/90 disabled:opacity-50"
         >
           Starten
         </button>
       </div>
       {error && (
-        <p className="mb-4 rounded-xl bg-warn-soft px-3.5 py-2.5 text-[11px] font-semibold leading-relaxed text-warn-ink">
+        <p className="mb-4 rounded-xl bg-warn-soft px-3.5 py-2.5 text-[12px] font-semibold leading-relaxed text-warn-ink">
           {error}
         </p>
       )}
@@ -286,7 +286,7 @@ export default function StudyPage() {
                     <p className={`text-[13px] font-bold ${isActive ? 'text-accent' : 'text-ink'}`}>
                       {item.title}
                     </p>
-                    <p className="mt-0.5 text-[11px] leading-relaxed text-muted">{item.description}</p>
+                    <p className="mt-0.5 text-[12px] leading-relaxed text-muted">{item.description}</p>
                   </button>
                 )
               })}
@@ -301,13 +301,13 @@ export default function StudyPage() {
               </div>
               <div className="flex gap-1">
                 <button
-                  className="rounded-lg px-2 py-1 text-[11px] font-semibold text-accent hover:bg-accent-soft"
+                  className="rounded-lg px-2 py-1 text-[12px] font-semibold text-accent hover:bg-accent-soft"
                   onClick={() => setSelected(availableLists.map((list) => list.id))}
                 >
                   Alle
                 </button>
                 <button
-                  className="rounded-lg px-2 py-1 text-[11px] font-semibold text-muted hover:bg-surface-2"
+                  className="rounded-lg px-2 py-1 text-[12px] font-semibold text-muted hover:bg-surface-2"
                   onClick={() => setSelected([])}
                 >
                   Keine
@@ -353,7 +353,7 @@ export default function StudyPage() {
                       <span className="hidden min-w-0 flex-1 truncate text-right text-xs text-muted sm:block">
                         {list.name}
                       </span>
-                      <span className="shrink-0 text-[11px] tabular-nums text-subtle">
+                      <span className="shrink-0 text-[12px] tabular-nums text-subtle">
                         {list.words.length} · {mastery.percent}%
                       </span>
                     </button>
@@ -361,7 +361,7 @@ export default function StudyPage() {
                 })}
               </div>
             )}
-            <p className="mt-3 text-[11px] text-subtle">
+            <p className="mt-3 text-[12px] text-subtle">
               Du kannst Listen mit unterschiedlichen Sprachen gleichzeitig auswählen – die Abfrage passt sich pro
               Karte an.
             </p>
@@ -388,7 +388,7 @@ export default function StudyPage() {
                     </span>
                     <span>
                       <span className="block text-[13px] font-bold text-ink">{item.title}</span>
-                      <span className="mt-0.5 block text-[11px] leading-relaxed text-muted">
+                      <span className="mt-0.5 block text-[12px] leading-relaxed text-muted">
                         {item.description}
                       </span>
                     </span>
@@ -416,7 +416,7 @@ export default function StudyPage() {
                 <BellOff className="size-4 text-accent" />
                 <div>
                   <h2 className="text-sm font-bold text-ink">Study-Modus</h2>
-                  <p className="text-[11px] text-muted">
+                  <p className="text-[12px] text-muted">
                     Fokus-Ansicht ohne Navigation, mit „Nicht stören“-Hinweis für dein Gerät.
                   </p>
                 </div>
@@ -445,19 +445,19 @@ export default function StudyPage() {
               </p>
               <div className="mt-4 space-y-1.5">
                 {chosenLists.slice(0, 4).map((list) => (
-                  <div key={list.id} className="flex items-center gap-2 text-[11px] opacity-80">
+                  <div key={list.id} className="flex items-center gap-2 text-[12px] opacity-80">
                     <span className="size-1 rounded-full bg-current" />
                     <span className="truncate">{list.name}</span>
                   </div>
                 ))}
                 {chosenLists.length > 4 && (
-                  <p className="text-[11px] opacity-70">+{chosenLists.length - 4} weitere</p>
+                  <p className="text-[12px] opacity-70">+{chosenLists.length - 4} weitere</p>
                 )}
               </div>
             </div>
             <div className="p-4">
               {error && (
-                <p className="mb-3 rounded-lg bg-warn-soft px-3 py-2 text-[11px] font-medium leading-relaxed text-warn-ink">
+                <p className="mb-3 rounded-lg bg-warn-soft px-3 py-2 text-[12px] font-medium leading-relaxed text-warn-ink">
                   {error}
                 </p>
               )}
@@ -469,7 +469,7 @@ export default function StudyPage() {
                     ? 'Runde starten'
                     : 'Lernen starten'}
               </Button>
-              <div className="mt-3 flex items-center justify-between text-[11px] text-subtle">
+              <div className="mt-3 flex items-center justify-between text-[12px] text-subtle">
                 <span>{onlyUnlearned ? 'Nur offene' : 'Alle'} Vokabeln</span>
                 <span>
                   {MODES.find((item) => item.id === mode)?.title} ·{' '}
@@ -482,16 +482,16 @@ export default function StudyPage() {
           <section className="card p-4">
             <div className="mb-2 flex items-center gap-2">
               <Sparkles className="size-3.5 text-accent" />
-              <p className="text-[11px] font-bold uppercase tracking-wide text-muted">Angepasst an dich</p>
+              <p className="text-[12px] font-bold uppercase tracking-wide text-muted">Angepasst an dich</p>
             </div>
             <div className="flex flex-wrap items-center gap-1.5">
               <Badge tone="indigo">{difficulty.label}</Badge>
-              <span className="text-[11px] text-muted">{profileSummary(settings.profile)}</span>
+              <span className="text-[12px] text-muted">{profileSummary(settings.profile)}</span>
             </div>
-            <p className="mt-2 text-[11px] leading-relaxed text-muted">{difficulty.description}</p>
+            <p className="mt-2 text-[12px] leading-relaxed text-muted">{difficulty.description}</p>
             <Link
               to="/einstellungen"
-              className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-accent hover:underline"
+              className="mt-2 inline-flex items-center gap-1 text-[12px] font-semibold text-accent hover:underline"
             >
               Profil anpassen
               <ArrowRight className="size-3" />
@@ -506,7 +506,7 @@ export default function StudyPage() {
             <div className="flex items-start justify-between gap-4">
               <div>
                 <p className="text-[13px] font-semibold text-ink">Nur offene Vokabeln</p>
-                <p className="mt-0.5 text-[11px] leading-relaxed text-muted">
+                <p className="mt-0.5 text-[12px] leading-relaxed text-muted">
                   Gelernte Vokabeln werden übersprungen.
                 </p>
               </div>
@@ -523,12 +523,12 @@ export default function StudyPage() {
 
           {chosenLists.length > 0 && (
             <div className="card p-4">
-              <p className="mb-2 text-[11px] font-bold uppercase tracking-wide text-subtle">Fortschritt</p>
+              <p className="mb-2 text-[12px] font-bold uppercase tracking-wide text-subtle">Fortschritt</p>
               {chosenLists.slice(0, 4).map((list) => {
                 const mastery = listMastery(list, progress)
                 return (
                   <div key={list.id} className="mb-2.5 last:mb-0">
-                    <div className="mb-1 flex items-center justify-between text-[11px]">
+                    <div className="mb-1 flex items-center justify-between text-[12px]">
                       <span className="truncate pr-2 font-medium text-muted">{list.name}</span>
                       <span className="shrink-0 tabular-nums text-subtle">{mastery.percent}%</span>
                     </div>

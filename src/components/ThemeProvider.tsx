@@ -1,10 +1,37 @@
-import { useEffect, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { useStore } from '../store'
 import { ACCENTS } from '../lib/theme'
+import { detectDeviceKind } from '../lib/device'
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const { settings } = useStore()
   const { theme, accent, backgroundImage } = settings.design
+  const { device } = settings.profile
+  const { motion } = settings
+  const [autoKind, setAutoKind] = useState(detectDeviceKind)
+
+  // In automatic mode the layout follows rotations and window resizes.
+  useEffect(() => {
+    if (device !== 'auto') return
+    const update = () => setAutoKind(detectDeviceKind())
+    update()
+    window.addEventListener('resize', update)
+    window.addEventListener('orientationchange', update)
+    return () => {
+      window.removeEventListener('resize', update)
+      window.removeEventListener('orientationchange', update)
+    }
+  }, [device])
+
+  const deviceKind = device === 'auto' ? autoKind : device
+
+  useEffect(() => {
+    document.documentElement.dataset.device = deviceKind
+  }, [deviceKind])
+
+  useEffect(() => {
+    document.documentElement.dataset.motion = motion
+  }, [motion])
 
   useEffect(() => {
     const root = document.documentElement
@@ -36,7 +63,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       {theme === 'custom' && backgroundImage && (
         <div className="app-photo animate-fade-in" aria-hidden />
       )}
-      <div className="relative z-10 min-h-screen">{children}</div>
+      <div className="app-screen relative z-10">{children}</div>
     </>
   )
 }

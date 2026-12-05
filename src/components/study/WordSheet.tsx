@@ -66,7 +66,7 @@ export function WordSheet({ lists, onExit }: { lists: WordList[]; onExit: () => 
                 </p>
               ) : (
                 <>
-                  <div className="hidden grid-cols-[1.2fr_1.2fr_0.8fr_auto] gap-3 border-b border-line px-5 py-2 text-[11px] font-bold uppercase tracking-wide text-subtle sm:grid">
+                  <div className="hidden grid-cols-[1.2fr_1.2fr_0.8fr_auto] gap-3 border-b border-line px-5 py-2 text-[12px] font-bold uppercase tracking-wide text-subtle sm:grid">
                     <span>{getLanguage(list.sourceLang).name}</span>
                     <span>{getLanguage(list.targetLang).name}</span>
                     <span>Notiz</span>
@@ -93,7 +93,7 @@ export function WordSheet({ lists, onExit }: { lists: WordList[]; onExit: () => 
                             onClick={() => setKnown(word.id, !isKnown)}
                             aria-pressed={isKnown}
                             aria-label={`${word.term} als ${isKnown ? 'offen' : 'gelernt'} markieren`}
-                            className={`inline-flex h-8 w-fit items-center gap-1.5 rounded-lg px-2.5 text-[11px] font-bold transition ${
+                            className={`inline-flex h-8 w-fit items-center gap-1.5 rounded-lg px-2.5 text-[12px] font-bold transition ${
                               isKnown
                                 ? 'bg-ok-soft text-ok-ink'
                                 : 'bg-surface-2 text-muted hover:bg-surface-3'

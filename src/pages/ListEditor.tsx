@@ -64,7 +64,7 @@ function WordRow({
       }`}
     >
       <div>
-        <span className="mb-1 block text-[10px] font-bold uppercase tracking-wide text-subtle sm:hidden">
+        <span className="mb-1 block text-[12px] font-bold uppercase tracking-wide text-subtle sm:hidden">
           Ausgangssprache
         </span>
         <input
@@ -77,7 +77,7 @@ function WordRow({
         />
       </div>
       <div>
-        <span className="mb-1 block text-[10px] font-bold uppercase tracking-wide text-subtle sm:hidden">
+        <span className="mb-1 block text-[12px] font-bold uppercase tracking-wide text-subtle sm:hidden">
           Zielsprache
         </span>
         <input
@@ -97,7 +97,7 @@ function WordRow({
         <button
           onClick={() => setKnown(word.id, !known)}
           aria-pressed={known}
-          className={`inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-[11px] font-bold transition ${
+          className={`inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-[12px] font-bold transition ${
             known ? 'bg-ok-soft text-ok-ink' : 'bg-surface-2 text-muted hover:bg-surface-3'
           }`}
         >
@@ -214,12 +214,12 @@ export default function ListEditor() {
             </div>
 
             <div className="w-full lg:w-56">
-              <div className="mb-1.5 flex items-center justify-between text-[11px] font-semibold">
+              <div className="mb-1.5 flex items-center justify-between text-[12px] font-semibold">
                 <span className="text-subtle">Fortschritt</span>
                 <span className="text-muted">{mastery.percent}%</span>
               </div>
               <ProgressBar value={mastery.percent} />
-              <p className="mt-2 text-[11px] text-subtle">Änderungen werden automatisch gespeichert.</p>
+              <p className="mt-2 text-[12px] text-subtle">Änderungen werden automatisch gespeichert.</p>
             </div>
           </div>
         </div>
@@ -240,10 +240,10 @@ export default function ListEditor() {
           <div className="border-y border-line bg-surface-2 px-4 py-4 sm:px-5">
             <p className="mb-2 text-xs text-muted">
               Eine Vokabel pro Zeile, z. B.{' '}
-              <code className="rounded bg-surface px-1.5 py-0.5 text-[11px]">house – das Haus</code>. Trenner:{' '}
-              <code className="rounded bg-surface px-1.5 py-0.5 text-[11px]">–</code>,{' '}
-              <code className="rounded bg-surface px-1.5 py-0.5 text-[11px]">|</code>,{' '}
-              <code className="rounded bg-surface px-1.5 py-0.5 text-[11px]">;</code> oder Tabulator.
+              <code className="rounded bg-surface px-1.5 py-0.5 text-[12px]">house – das Haus</code>. Trenner:{' '}
+              <code className="rounded bg-surface px-1.5 py-0.5 text-[12px]">–</code>,{' '}
+              <code className="rounded bg-surface px-1.5 py-0.5 text-[12px]">|</code>,{' '}
+              <code className="rounded bg-surface px-1.5 py-0.5 text-[12px]">;</code> oder Tabulator.
             </p>
             <textarea
               className="field min-h-28 font-mono text-[13px]"
@@ -288,7 +288,7 @@ export default function ListEditor() {
           </div>
         ) : (
           <div className="divide-y divide-line">
-            <div className="hidden gap-3 bg-surface-2 px-5 py-2 text-[11px] font-bold uppercase tracking-wide text-subtle sm:grid sm:grid-cols-[1fr_1fr_0.8fr_auto_auto]">
+            <div className="hidden gap-3 bg-surface-2 px-5 py-2 text-[12px] font-bold uppercase tracking-wide text-subtle sm:grid sm:grid-cols-[1fr_1fr_0.8fr_auto_auto]">
               <span>{LANGUAGES.find((language) => language.code === list.sourceLang)?.name ?? 'Ausgangssprache'}</span>
               <span>{LANGUAGES.find((language) => language.code === list.targetLang)?.name ?? 'Zielsprache'}</span>
               <span>Notiz</span>

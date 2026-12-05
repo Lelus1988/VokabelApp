@@ -1,7 +1,67 @@
-import { Check } from 'lucide-react'
-import { GRADES, SCHOOL_TYPES } from '../../lib/settings'
+import { Check, Monitor, Smartphone, Tablet, Wand2 } from 'lucide-react'
+import { DEVICE_OPTIONS, GRADES, SCHOOL_TYPES } from '../../lib/settings'
 import { LANGUAGES } from '../../lib/languages'
-import type { SchoolType } from '../../types'
+import { deviceLabel } from '../../lib/device'
+import type { DeviceChoice, DeviceKind, SchoolType } from '../../types'
+
+export function DevicePicker({
+  value,
+  onChange,
+  detected,
+}: {
+  value: DeviceChoice
+  onChange: (value: DeviceChoice) => void
+  /** Device the browser reports right now, shown on the automatic option. */
+  detected?: DeviceKind
+}) {
+  return (
+    <div>
+      <span className="label">Auf welchem Gerät lernst du?</span>
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+        {DEVICE_OPTIONS.map((option) => {
+          const active = value === option.value
+          const Icon =
+            option.value === 'auto'
+              ? Wand2
+              : option.value === 'handy'
+                ? Smartphone
+                : option.value === 'tablet'
+                  ? Tablet
+                  : Monitor
+          return (
+            <button
+              key={option.value}
+              type="button"
+              onClick={() => onChange(option.value)}
+              aria-pressed={active}
+              className={`flex flex-col items-start gap-2 rounded-xl border p-3 text-left transition ${
+                active
+                  ? 'border-accent/40 bg-accent-soft'
+                  : 'border-line bg-surface hover:bg-surface-2'
+              }`}
+            >
+              <span
+                className={`grid size-8 place-items-center rounded-lg ${
+                  active ? 'bg-accent text-on-accent' : 'bg-surface-2 text-muted'
+                }`}
+              >
+                <Icon className="size-4" />
+              </span>
+              <span className={`text-[13px] font-bold ${active ? 'text-accent' : 'text-ink'}`}>
+                {option.label}
+              </span>
+              <span className="text-[12px] font-semibold leading-snug text-muted">
+                {option.value === 'auto' && detected
+                  ? `Erkannt: ${deviceLabel(detected)}`
+                  : option.hint}
+              </span>
+            </button>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
 
 export function GradePicker({ value, onChange }: { value: number; onChange: (grade: number) => void }) {
   return (
@@ -60,7 +120,7 @@ export function SchoolTypePicker({
                 <span className={`block text-sm font-semibold ${active ? 'text-accent' : 'text-ink'}`}>
                   {type.label}
                 </span>
-                <span className="mt-0.5 block text-[11px] leading-relaxed text-muted">{type.hint}</span>
+                <span className="mt-0.5 block text-[12px] leading-relaxed text-muted">{type.hint}</span>
               </span>
               {active && (
                 <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-accent text-on-accent">
@@ -107,7 +167,7 @@ export function LanguagePicker({
           )
         })}
       </div>
-      <p className="mt-2 text-[11px] text-subtle">
+      <p className="mt-2 text-[12px] text-subtle">
         Deutsch ist die Zielsprache. Du kannst die Auswahl später jederzeit ändern.
       </p>
     </div>

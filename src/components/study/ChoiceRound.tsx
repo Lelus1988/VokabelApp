@@ -86,8 +86,9 @@ export function ChoiceRound({
   useEffect(() => {
     if (!current) return
     const onKey = (event: KeyboardEvent) => {
-      const tag = (event.target as HTMLElement | null)?.tagName
-      if (tag === 'INPUT' || tag === 'TEXTAREA') return
+      const target = event.target as HTMLElement | null
+      // Buttons, links and fields keep their native Enter/Space handling.
+      if (target?.closest('button, a, [role="button"], input, textarea, select')) return
       if (selected !== null && event.key === 'Enter') {
         event.preventDefault()
         next()
@@ -141,8 +142,8 @@ export function ChoiceRound({
           ))}
         </div>
         <div className="w-9 shrink-0 text-right">
-          <p className="text-[10px] font-bold tabular-nums text-muted">{seconds}s</p>
-          <p className="text-[11px] font-black text-ok-ink">{score.correct}</p>
+          <p className="text-[12px] font-bold tabular-nums text-muted">{seconds}s</p>
+          <p className="text-[12px] font-black text-ok-ink">{score.correct}</p>
         </div>
       </div>
 
@@ -178,7 +179,7 @@ export function ChoiceRound({
                 {correctAnswer}
               </p>
             ) : (
-              <span className="inline-flex items-center gap-2 rounded-full bg-surface px-3 py-1.5 text-[11px] font-bold text-subtle ring-1 ring-line">
+              <span className="inline-flex items-center gap-2 rounded-full bg-surface px-3 py-1.5 text-[12px] font-bold text-subtle ring-1 ring-line">
                 <ListChecks className="size-3.5" />
                 Antwort wählen
               </span>
@@ -227,7 +228,7 @@ export function ChoiceRound({
             <p className={`text-sm font-extrabold ${isCorrect ? 'text-ok-ink' : 'text-danger-ink'}`}>
               {isCorrect ? 'Richtig!' : 'Fast – die Lösung steht oben.'}
             </p>
-            <p className="text-[11px] text-muted">
+            <p className="text-[12px] text-muted">
               {isCorrect ? 'Weiter zur nächsten Karte.' : 'Diese Karte kommt in Box 1 zurück.'}
             </p>
           </div>
@@ -239,7 +240,7 @@ export function ChoiceRound({
       )}
 
       {selected === null && (
-        <p className="mt-4 text-center text-[11px] text-subtle">
+        <p className="mt-4 text-center text-[12px] text-subtle">
           Tippe eine Antwort an · Tasten 1–{options.length} funktionieren auch
         </p>
       )}

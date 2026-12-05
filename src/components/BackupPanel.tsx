@@ -13,6 +13,10 @@ export function BackupPanel({ compact = false }: { compact?: boolean }) {
   const { lists, progress, importData } = useStore()
   const inputRef = useRef<HTMLInputElement>(null)
   const [feedback, setFeedback] = useState<Feedback | null>(null)
+  /** Parsed backup waiting for an explicit confirmation, so a wrong file cannot wipe data. */
+  const [pending, setPending] = useState<{ name: string; data: ReturnType<typeof parseBackup> } | null>(
+    null,
+  )
 
   const exportNow = () => {
     downloadBackup(lists, progress)
@@ -23,19 +27,26 @@ export function BackupPanel({ compact = false }: { compact?: boolean }) {
   }
 
   const importFile = async (file: File) => {
+    setFeedback(null)
     try {
       const data = parseBackup(await file.text())
-      importData({ lists: data.lists, progress: data.progress })
-      setFeedback({
-        tone: 'success',
-        text: `${data.lists.length} Listen importiert. Deine bisherigen Listen wurden ersetzt.`,
-      })
+      setPending({ name: file.name, data })
     } catch (error) {
       setFeedback({
         tone: 'error',
         text: error instanceof Error ? error.message : 'Das Backup konnte nicht gelesen werden.',
       })
     }
+  }
+
+  const confirmImport = () => {
+    if (!pending) return
+    importData({ lists: pending.data.lists, progress: pending.data.progress })
+    setFeedback({
+      tone: 'success',
+      text: `${pending.data.lists.length} Listen importiert. Deine bisherigen Listen wurden ersetzt.`,
+    })
+    setPending(null)
   }
 
   return (
@@ -62,6 +73,30 @@ export function BackupPanel({ compact = false }: { compact?: boolean }) {
         />
       </div>
 
+      {pending && (
+        <div
+          role="alertdialog"
+          aria-label="Import bestätigen"
+          className="rounded-2xl bg-warn-soft px-3.5 py-3 text-warn-ink"
+        >
+          <p className="flex items-start gap-2 text-xs font-semibold leading-relaxed">
+            <AlertTriangle className="mt-0.5 size-4 shrink-0" />
+            <span>
+              „{pending.name}“ enthält {pending.data.lists.length} Listen. Alle aktuellen Listen und der
+              Lernstand werden dabei ersetzt.
+            </span>
+          </p>
+          <div className="mt-2.5 flex flex-wrap gap-2">
+            <Button size="sm" variant="primary" onClick={confirmImport}>
+              Ersetzen
+            </Button>
+            <Button size="sm" variant="ghost" onClick={() => setPending(null)}>
+              Abbrechen
+            </Button>
+          </div>
+        </div>
+      )}
+
       {feedback && (
         <div
           role="status"
@@ -81,7 +116,7 @@ export function BackupPanel({ compact = false }: { compact?: boolean }) {
       )}
 
       {!compact && (
-        <p className="flex items-start gap-2 text-[11px] leading-relaxed text-subtle">
+        <p className="flex items-start gap-2 text-[12px] leading-relaxed text-subtle">
           <HardDrive className="mt-0.5 size-3.5 shrink-0" />
           Deine Daten liegen nur auf diesem Gerät. Ein Import ersetzt die aktuellen Listen und den
           Lernstand; exportiere vorher zur Sicherheit ein Backup.

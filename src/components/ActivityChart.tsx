@@ -20,10 +20,10 @@ export function ActivityChart({ stats }: { stats: StudyStats }) {
   return (
     <div>
       <div className="mb-1 flex items-baseline justify-between gap-2">
-        <span className="text-[10px] font-bold uppercase tracking-[0.1em] text-subtle">
+        <span className="text-[12px] font-bold uppercase tracking-[0.1em] text-subtle">
           Antworten
         </span>
-        <span className="text-[10px] font-bold text-muted">Letzte 7 Tage</span>
+        <span className="text-[12px] font-bold text-muted">Letzte 7 Tage</span>
       </div>
       <svg
         viewBox={`0 0 ${width} ${height}`}
@@ -73,7 +73,7 @@ export function ActivityChart({ stats }: { stats: StudyStats }) {
         {days.map((day, index) => (
           <span
             key={day.key}
-            className={`text-center text-[9px] font-bold ${
+            className={`text-center text-[12px] font-bold ${
               index === days.length - 1 ? 'text-accent' : 'text-subtle'
             }`}
           >

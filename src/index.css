@@ -117,6 +117,82 @@
   --shadow: 0 26px 70px -42px rgba(64, 38, 18, 0.6);
 }
 
+/* Device profiles: detected automatically (or chosen during onboarding) and
+   applied to the whole UI – a compact column on phones, more room and slightly
+   larger type on tablets and desktop screens. */
+:root {
+  --app-width: 560px;
+  --ui-zoom: 1;
+}
+
+/* The wider shell and larger type only apply where the extra room exists, so a
+   narrow window or a phone that was set to "Computer" keeps the compact column. */
+@media (min-width: 700px) {
+  html[data-device='tablet'] {
+    --app-width: 660px;
+    --ui-zoom: 1.04;
+  }
+}
+
+@media (min-width: 880px) {
+  html[data-device='pc'] {
+    --app-width: 780px;
+    --ui-zoom: 1.1;
+  }
+}
+
+body {
+  zoom: var(--ui-zoom);
+}
+
+.app-screen {
+  min-height: calc(100dvh / var(--ui-zoom));
+}
+
+/* One dial for the whole interface: durations and travel distances are
+   variables, so a motion level can slow everything down or switch it off
+   without touching a single component. */
+/* Calm by default: everything breathes, nothing snaps. The easing starts and
+   ends gently, so even the longest move never feels rushed. */
+:root {
+  --motion-fast: 260ms;
+  --motion-base: 560ms;
+  --motion-slow: 900ms;
+  --motion-fade: 620ms;
+  --motion-shift: 12px;
+  --motion-lift: 3px;
+  --motion-ease: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+html[data-motion='wenige'] {
+  --motion-fast: 200ms;
+  --motion-base: 400ms;
+  --motion-slow: 600ms;
+  --motion-fade: 440ms;
+  --motion-shift: 0px;
+  --motion-lift: 0px;
+}
+
+html[data-motion='viele'] {
+  --motion-fast: 340ms;
+  --motion-base: 760ms;
+  --motion-slow: 1200ms;
+  --motion-fade: 820ms;
+  --motion-shift: 20px;
+  --motion-lift: 5px;
+}
+
+/* A visible keyboard focus ring everywhere, unless a component styles its own. */
+:where(a, button, [role='button'], [role='switch'], input, select, textarea):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* The rotating name hint uses its own fade so it stays readable at every level. */
+.name-hint {
+  transition: opacity var(--motion-fade) cubic-bezier(0.65, 0, 0.35, 1);
+}
+
 html,
 body {
   min-height: 100%;
@@ -209,7 +285,7 @@ select:focus-visible {
     background: var(--surface);
     box-shadow: var(--shadow);
     transition: background-color 350ms ease, border-color 350ms ease, color 350ms ease,
-      box-shadow 350ms ease;
+      box-shadow 350ms ease, transform var(--motion-fast) var(--motion-ease);
   }
 
   .theme-custom .card {
@@ -245,7 +321,7 @@ select:focus-visible {
   .label {
     display: block;
     margin-bottom: 0.375rem;
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -280,7 +356,7 @@ select:focus-visible {
 @keyframes fade-up {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(var(--motion-shift));
   }
   to {
     opacity: 1;
@@ -333,23 +409,81 @@ select:focus-visible {
 }
 
 .animate-fade-up {
-  animation: fade-up 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: fade-up var(--motion-base) var(--motion-ease) both;
 }
 
 .animate-fade-in {
-  animation: fade-in 500ms ease both;
+  animation: fade-in var(--motion-slow) ease both;
 }
 
 .animate-pop {
-  animation: pop 280ms ease-out both;
+  animation: pop var(--motion-fast) ease-out both;
 }
 
 .animate-page {
-  animation: fade-up 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: fade-up var(--motion-base) var(--motion-ease) both;
 }
 
 .animate-drift {
-  animation: drift 22s ease-in-out infinite;
+  animation: drift 24s ease-in-out infinite;
+}
+
+html[data-motion='wenige'] .animate-drift {
+  animation: none;
+}
+
+html[data-motion='viele'] .animate-drift {
+  animation-duration: 16s;
+}
+
+/* Press feedback and hover lift – transform only, so nothing reflows. */
+html[data-motion='mittel'] button:active:not(:disabled),
+html[data-motion='viele'] button:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html[data-motion='mittel'] button.card:hover,
+  html[data-motion='viele'] button.card:hover,
+  html[data-motion='viele'] a.card:hover {
+    transform: translateY(calc(-1 * var(--motion-lift)));
+  }
+}
+
+/* Lists that arrive one after another when the motion level is high. */
+html[data-motion='viele'] .stagger > * {
+  animation: fade-up var(--motion-base) var(--motion-ease) both;
+}
+
+html[data-motion='viele'] .stagger > *:nth-child(2) {
+  animation-delay: 55ms;
+}
+
+html[data-motion='viele'] .stagger > *:nth-child(3) {
+  animation-delay: 110ms;
+}
+
+html[data-motion='viele'] .stagger > *:nth-child(4) {
+  animation-delay: 165ms;
+}
+
+html[data-motion='viele'] .stagger > *:nth-child(5) {
+  animation-delay: 220ms;
+}
+
+html[data-motion='viele'] .stagger > *:nth-child(n + 6) {
+  animation-delay: 265ms;
+}
+
+/* Onboarding: the step bar stays put, the pages slide underneath it. */
+.onboarding-track {
+  overflow: hidden;
+  transition: height var(--motion-slow) var(--motion-ease);
+}
+
+.onboarding-track-inner {
+  transition: transform var(--motion-slow) var(--motion-ease);
+  will-change: transform;
 }
 
 .typing-dot {

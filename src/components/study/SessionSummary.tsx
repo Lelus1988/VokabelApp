@@ -37,15 +37,15 @@ export function SessionSummary({
         <div className="px-3 py-5 text-center">
           <Target className="mx-auto mb-1.5 size-4 text-accent" />
           <p className="text-xl font-extrabold">{percent}%</p>
-          <p className="text-[11px] font-medium text-muted">Trefferquote</p>
+          <p className="text-[12px] font-medium text-muted">Trefferquote</p>
         </div>
         <div className="px-3 py-5 text-center">
           <p className="text-xl font-extrabold text-ok-ink">{correct}</p>
-          <p className="text-[11px] font-medium text-muted">richtig</p>
+          <p className="text-[12px] font-medium text-muted">richtig</p>
         </div>
         <div className="px-3 py-5 text-center">
           <p className="text-xl font-extrabold text-danger-ink">{wrong}</p>
-          <p className="text-[11px] font-medium text-muted">noch üben</p>
+          <p className="text-[12px] font-medium text-muted">noch üben</p>
         </div>
       </div>
 

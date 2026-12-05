@@ -136,6 +136,8 @@ export function buildStarterLists(input: {
 }): WordList[] {
   const profile: Profile = {
     onboarded: true,
+    name: '',
+    device: 'auto',
     grade: input.grade,
     schoolType: input.schoolType,
     languages: input.languages,

@@ -1,15 +1,43 @@
+import type { DeviceChoice, DeviceKind } from '../types'
+
 export interface DeviceInfo {
-  kind: 'handy' | 'tablet' | 'pc'
+  kind: DeviceKind
   os: 'ios' | 'android' | 'windows' | 'macos' | 'linux' | 'other'
   label: string
   dndSteps: string[]
 }
 
+/**
+ * Best-effort device detection. Touch-capable narrow screens count as phones
+ * even when the browser hides the mobile marker in its user agent.
+ */
+export function detectDeviceKind(): DeviceKind {
+  if (typeof window === 'undefined') return 'pc'
+
+  const ua = navigator.userAgent
+  const coarse = window.matchMedia('(pointer: coarse)').matches
+  const width = window.innerWidth || 0
+
+  if (/iPad|Tablet|PlayBook|Silk/i.test(ua)) return 'tablet'
+  if (/Android/i.test(ua)) return /Mobile/i.test(ua) ? 'handy' : 'tablet'
+  if (/iPhone|iPod|Windows Phone|IEMobile|Mobile/i.test(ua)) return 'handy'
+  if (coarse) return width > 0 && width < 720 ? 'handy' : 'tablet'
+  return 'pc'
+}
+
+/** The learner's choice wins; 'auto' falls back to the detected device. */
+export function resolveDeviceKind(choice: DeviceChoice): DeviceKind {
+  return choice === 'auto' ? detectDeviceKind() : choice
+}
+
+export function deviceLabel(kind: DeviceKind): string {
+  return kind === 'handy' ? 'Handy' : kind === 'tablet' ? 'Tablet' : 'Computer'
+}
+
 /** Best-effort device detection; a web app cannot toggle system focus modes itself. */
 export function detectDevice(): DeviceInfo {
   const ua = typeof navigator === 'undefined' ? '' : navigator.userAgent
-  const mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua)
-  const tablet = /iPad|Tablet/i.test(ua) || (/Android/i.test(ua) && !/Mobile/i.test(ua))
+  const kind = detectDeviceKind()
 
   const os: DeviceInfo['os'] = /iPhone|iPad|iPod/i.test(ua)
     ? 'ios'
@@ -22,8 +50,6 @@ export function detectDevice(): DeviceInfo {
           : /Linux/i.test(ua)
             ? 'linux'
             : 'other'
-
-  const kind: DeviceInfo['kind'] = tablet ? 'tablet' : mobile ? 'handy' : 'pc'
 
   const dndByOs: Record<DeviceInfo['os'], string[]> = {
     ios: [

@@ -2,7 +2,8 @@ import { useRef, useState, type ReactNode } from 'react'
 import { ImagePlus, Moon, Sun, Trash2, Wand2 } from 'lucide-react'
 import { ACCENTS } from '../../lib/theme'
 import { readImageAsDataUrl } from '../../lib/image'
-import type { AccentKey, ThemeMode } from '../../types'
+import { MOTION_OPTIONS } from '../../lib/settings'
+import type { AccentKey, MotionLevel, ThemeMode } from '../../types'
 
 const THEMES: Array<{ value: ThemeMode; label: string; hint: string; icon: ReactNode }> = [
   { value: 'light', label: 'Hell', hint: 'Klar und freundlich', icon: <Sun className="size-4" /> },
@@ -60,11 +61,52 @@ export function ThemeCards({ value, onChange }: { value: ThemeMode; onChange: (t
                 {theme.icon}
                 {theme.label}
               </span>
-              <span className="mt-0.5 block text-[11px] text-muted">{theme.hint}</span>
+              <span className="mt-0.5 block text-[12px] text-muted">{theme.hint}</span>
             </button>
           )
         })}
       </div>
+    </div>
+  )
+}
+
+export function MotionPicker({
+  value,
+  onChange,
+}: {
+  value: MotionLevel
+  onChange: (motion: MotionLevel) => void
+}) {
+  return (
+    <div>
+      <span className="label">Animationen</span>
+      <div className="grid gap-2 sm:grid-cols-3">
+        {MOTION_OPTIONS.map((option) => {
+          const active = value === option.value
+          return (
+            <button
+              key={option.value}
+              type="button"
+              onClick={() => onChange(option.value)}
+              aria-pressed={active}
+              className={`rounded-xl border p-3 text-left transition ${
+                active
+                  ? 'border-accent/45 bg-accent-soft ring-2 ring-accent/10'
+                  : 'border-line hover:border-accent/30 hover:bg-surface-2'
+              }`}
+            >
+              <span className={`block text-[13px] font-bold ${active ? 'text-accent' : 'text-ink'}`}>
+                {option.label}
+              </span>
+              <span className="mt-0.5 block text-[12px] leading-relaxed text-muted">{option.hint}</span>
+            </button>
+          )
+        })}
+      </div>
+      <p className="mt-2 text-[12px] text-subtle">
+        Gilt für Seitenwechsel, Listen und Buttons. Jede Stufe läuft ruhig und langsam – die Wahl bestimmt nur,
+        wie viel sich bewegt.
+      </p>
     </div>
   )
 }
@@ -172,11 +214,11 @@ export function BackgroundField({
           }}
         />
       </div>
-      <p className="mt-2 text-[11px] leading-relaxed text-subtle">
+      <p className="mt-2 text-[12px] leading-relaxed text-subtle">
         Das Foto wird verkleinert und nur lokal auf diesem Gerät gespeichert. Am besten wirkt es mit dem
         Design „Eigenes“.
       </p>
-      {error && <p className="mt-1.5 text-[11px] font-medium text-danger-ink">{error}</p>}
+      {error && <p className="mt-1.5 text-[12px] font-medium text-danger-ink">{error}</p>}
     </div>
   )
 }

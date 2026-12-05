@@ -15,6 +15,8 @@ import type {
   AppSettings,
   ChatTone,
   DesignSettings,
+  DeviceChoice,
+  MotionLevel,
   ParsedPair,
   ProgressMap,
   SchoolType,
@@ -30,6 +32,8 @@ interface NewListInput {
 }
 
 interface OnboardingInput {
+  name: string
+  device: DeviceChoice
   grade: number
   schoolType: SchoolType
   languages: string[]
@@ -56,6 +60,7 @@ interface StoreValue {
   updateProfile: (patch: Partial<AppSettings['profile']>) => void
   updateDesign: (patch: Partial<DesignSettings>) => void
   setChatTone: (tone: ChatTone) => void
+  setMotion: (level: MotionLevel) => void
   setStudyMode: (active: boolean) => void
   recordAnswer: (correct: boolean) => void
   importData: (data: { lists: WordList[]; progress: ProgressMap }) => void
@@ -249,6 +254,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     [patchSettings],
   )
 
+  const setMotion = useCallback(
+    (motion: MotionLevel) => patchSettings({ motion }),
+    [patchSettings],
+  )
+
   const setStudyMode = useCallback(
     (studyMode: boolean) => patchSettings({ studyMode }),
     [patchSettings],
@@ -288,6 +298,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         ...current.settings,
         profile: {
           onboarded: true,
+          name: input.name.trim(),
+          device: input.device,
           grade: input.grade,
           schoolType: input.schoolType,
           languages: input.languages,
@@ -345,6 +357,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       updateProfile,
       updateDesign,
       setChatTone,
+      setMotion,
       setStudyMode,
       recordAnswer,
       importData,
@@ -365,6 +378,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       updateProfile,
       updateDesign,
       setChatTone,
+      setMotion,
       setStudyMode,
       recordAnswer,
       importData,

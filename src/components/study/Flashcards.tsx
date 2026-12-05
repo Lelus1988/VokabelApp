@@ -58,8 +58,12 @@ export function Flashcards({
   useEffect(() => {
     if (!current) return
     const onKey = (event: KeyboardEvent) => {
-      const tag = (event.target as HTMLElement | null)?.tagName
-      if (tag === 'INPUT' || tag === 'TEXTAREA') return
+      const target = event.target as HTMLElement | null
+      if (target?.closest('input, textarea, select, [contenteditable="true"]')) return
+      // Real controls keep their own Enter/Space behaviour – only the flip card
+      // itself is handled here, so "Gewusst" works with a focused button.
+      const control = target?.closest('button, a, [role="button"]')
+      if (control && !control.classList.contains('flip-inner')) return
       if (event.code === 'Space' || event.key === 'Enter') {
         event.preventDefault()
         if (!flipped) setFlipped(true)
@@ -90,7 +94,7 @@ export function Flashcards({
     <div>
       <div className="mb-4 flex items-center gap-3">
         <div className="flex-1">
-          <div className="mb-1.5 flex items-center justify-between text-[11px] font-semibold text-muted">
+          <div className="mb-1.5 flex items-center justify-between text-[12px] font-semibold text-muted">
             <span>
               {mastered.length} von {uniqueTotal} sicher
             </span>
@@ -130,13 +134,16 @@ export function Flashcards({
             flipped ? 'is-flipped' : ''
           }`}
         >
-          <div className="flip-face card absolute inset-0 flex flex-col justify-between overflow-hidden p-6 sm:p-8">
+          <div
+            aria-hidden={flipped}
+            className="flip-face card absolute inset-0 flex flex-col justify-between overflow-hidden p-6 sm:p-8"
+          >
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-surface-2 px-2.5 py-1 text-[11px] font-semibold text-muted">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-surface-2 px-2.5 py-1 text-[12px] font-semibold text-muted">
                 <Layers className="size-3" />
                 {current.listName}
               </span>
-              <span className="rounded-full bg-accent-soft px-2.5 py-1 text-[11px] font-semibold text-accent">
+              <span className="rounded-full bg-accent-soft px-2.5 py-1 text-[12px] font-semibold text-accent">
                 {getLanguage(current.promptLang).flag} {getLanguage(current.promptLang).name}
               </span>
             </div>
@@ -160,13 +167,16 @@ export function Flashcards({
             <span className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-linear-to-r from-accent via-accent-strong to-accent" />
           </div>
 
-          <div className="flip-face flip-face-back card absolute inset-0 flex flex-col justify-between overflow-hidden bg-linear-to-br from-surface to-accent-soft p-6 sm:p-8">
+          <div
+            aria-hidden={!flipped}
+            className="flip-face flip-face-back card absolute inset-0 flex flex-col justify-between overflow-hidden bg-linear-to-br from-surface to-accent-soft p-6 sm:p-8"
+          >
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-surface-2 px-2.5 py-1 text-[11px] font-semibold text-muted">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-surface-2 px-2.5 py-1 text-[12px] font-semibold text-muted">
                 <Layers className="size-3" />
                 {current.listName}
               </span>
-              <span className="rounded-full bg-ok-soft px-2.5 py-1 text-[11px] font-semibold text-ok-ink">
+              <span className="rounded-full bg-ok-soft px-2.5 py-1 text-[12px] font-semibold text-ok-ink">
                 {getLanguage(current.answerLang).flag} {getLanguage(current.answerLang).name}
               </span>
             </div>
@@ -199,7 +209,7 @@ export function Flashcards({
         </Button>
       </div>
 
-      <div className="mt-4 flex items-center justify-between rounded-xl bg-surface/60 px-3 py-2 text-[11px] text-subtle">
+      <div className="mt-4 flex items-center justify-between rounded-xl bg-surface/60 px-3 py-2 text-[12px] text-subtle">
         <span>
           Karte {Math.min(index + 1, queue.length)} von {queue.length}
         </span>
